@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "photoshop": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/dcc-mcp-photoshop/dist/index.js"],
+      "env": {
+        "PS_MCP_FACADE": "1",
+        "PS_MCP_UXP": "1",
+        "LOG_LEVEL": "1"
+      }
+    }
+  }
+}

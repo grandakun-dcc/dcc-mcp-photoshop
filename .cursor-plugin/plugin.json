@@ -1,0 +1,20 @@
+{
+  "name": "dcc-mcp-photoshop",
+  "displayName": "dcc-mcp-photoshop",
+  "version": "1.0.0",
+  "description": "Photoshop MCP server with typed tools, compact discovery, ExtendScript automation and an optional UXP bridge. Based on Photoshop-MCP-IMT.",
+  "author": {
+    "name": "grandakun-dcc",
+    "url": "https://github.com/grandakun-dcc"
+  },
+  "homepage": "https://github.com/grandakun-dcc/dcc-mcp-photoshop",
+  "repository": "https://github.com/grandakun-dcc/dcc-mcp-photoshop",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "photoshop",
+    "adobe",
+    "image-editing"
+  ],
+  "logo": "assets/logo.svg"
+}
