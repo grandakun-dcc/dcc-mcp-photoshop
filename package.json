@@ -32,7 +32,8 @@
   "type": "module",
   "bin": {
     "dcc-mcp-photoshop": "dist/index.js",
-    "dcc-mcp-photoshop-chatgpt": "tools/chatgpt-gateway.mjs"
+    "dcc-mcp-photoshop-chatgpt": "tools/chatgpt-gateway.mjs",
+    "dcc-mcp-photoshop-gateway": "tools/dcc-gateway.mjs"
   },
   "files": [
     "dist",
@@ -40,6 +41,9 @@
     "skills/ps",
     "tools/selftest.mjs",
     "tools/chatgpt-gateway.mjs",
+    "tools/dcc-gateway.mjs",
+    "tools/dcc-registry.py",
+    "tools/gateway-selftest.mjs",
     "install.sh",
     "install.ps1",
     "README.md",
@@ -73,6 +77,8 @@
     "build:mcpb": "node scripts/build-mcpb.mjs",
     "prepublishOnly": "npm run build",
     "chatgpt": "node tools/chatgpt-gateway.mjs",
+    "gateway": "node tools/dcc-gateway.mjs",
+    "test:gateway": "node tools/gateway-selftest.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "engines": {

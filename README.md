@@ -37,6 +37,75 @@ entry remains the integration name. The package, command and MCP server name are
 `dcc-mcp-photoshop`. Installing this source does not publish an npm package; use the local
 compiled entry rather than `npx dcc-mcp-photoshop` until a package has been published.
 
+## Shared DCC gateway
+
+Use this route to distribute Photoshop through a shared multi-DCC gateway.
+The Photoshop backend stays unchanged. The local adapter provides gateway REST
+discovery, full tool schemas, serialized calls and a FileRegistry heartbeat.
+Plain `translate --stdio` lacks `/v1/search` on the tested DCC runtime.
+
+Requirements: the built Node server, Python 3.8+ (standard library only), and
+`dcc-mcp-server` with the standalone `gateway` command. **0.20.53** is the tested
+baseline. Reuse a compatible installed runtime. If missing:
+
+```powershell
+uv venv --python 3.11 "$env:USERPROFILE\.dcc-mcp\venv"
+uv pip install --python "$env:USERPROFILE\.dcc-mcp\venv\Scripts\python.exe" "dcc-mcp-server==0.20.53"
+```
+
+Do not create a new venv over an existing runtime. Start Photoshop, then keep
+the adapter running:
+
+```powershell
+npm run gateway
+```
+
+It reuses a healthy gateway on `127.0.0.1:9765`, or starts a loopback-only one.
+Clients connect once to that shared endpoint:
+
+```json
+{
+  "mcpServers": {
+    "dcc": { "url": "http://127.0.0.1:9765/mcp" }
+  }
+}
+```
+
+For Codex: `codex mcp add dcc --url http://127.0.0.1:9765/mcp`. Reuse an existing
+entry for that URL. Disable the standalone Photoshop entry when switching routes;
+preserve other MCP entries and avoid running two PS backends for the same work.
+
+Pass `--dcc-server <path>` and `--python <path>` for custom runtimes, or set
+`DCC_MCP_SERVER` and `DCC_MCP_PYTHON`. Other options: `--gateway-port`, `--port`
+(backend; default OS-assigned) and `--registry-dir`. Registry selection is the
+explicit option, then `DCC_MCP_REGISTRY_DIR`, then `~/.dcc-mcp/registry-live`;
+it must match the gateway registry. On macOS use the corresponding venv `bin`
+paths. The Windows gateway path is live-tested; macOS still requires acceptance.
+
+Agent flow: `search` for `ps_do` / `ps_get_state`, `describe` the returned slug,
+then `call` that exact slug. Read workflow guidance through `ps_skill`. Old
+`photoshop_document__*` names and Python/adobepy APIs are not restored.
+Only calls through this adapter are serialized; manual PS edits and other
+backends remain independent. Failed edits are never auto-retried.
+
+Read-only acceptance through the shared gateway:
+
+```powershell
+npm run test:gateway
+node tools/gateway-selftest.mjs http://127.0.0.1:19765/mcp
+```
+
+The second command is for a custom port. Acceptance requires discovery, schema
+retrieval, a real PS ping/version/state and skill delivery. An open document also
+enables preview-byte validation; otherwise preview is explicitly skipped.
+Backend health alone does not prove Photoshop readiness. Forward native MCP
+image blocks to vision; the JSON mirror may deliberately omit base64 data.
+
+Ctrl+C removes this adapter's registry entry and closes its PS backend, preserving
+other DCCs and the shared gateway. A gateway started here exits after its idle
+grace when no backends remain. LAN access is not configured by this route.
+See [the acceptance record](docs/gateway-verification.md) for tested scope.
+
 ## Tools and workflow
 
 The compact facade exposes `ps_catalog`, `ps_do`, `ps_batch`, `ps_get_state`,
@@ -68,8 +137,9 @@ The COM/AppleScript transport works without installing the optional panel.
 ## Migration from the Python adapter
 
 - The Git repository, package and command retain the `dcc-mcp-photoshop` name.
-- Python, adobepy and the DCC-MCP gateway are no longer used by this implementation.
-- Replace the old gateway URL with the stdio configuration above.
+- The Photoshop execution backend no longer uses Python or adobepy; the optional
+  shared-gateway route uses a standard-library Python registry helper.
+- Choose either standalone stdio or the shared-gateway adapter for a workflow.
 - Existing Python imports, CLI lifecycle commands and `photoshop-*` lazy-loaded
   skill APIs are not compatible. Use the new facade or individual tools.
 - Other DCC adapters and their gateway configuration are independent of this replacement.

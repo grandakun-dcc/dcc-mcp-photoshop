@@ -15,6 +15,14 @@ changes: "1.1.0 (06.11): SKILL.md in the skill-creator form — frontmatter vers
 Scope: controlling Photoshop through dcc-mcp-photoshop, where scripting ends, which reference to read.
 Facts: Photoshop 2026 (27.9–27.11), helpx pages checked 2026-10-28. Adobe MAX is 10–12 Nov 2026: model lists and credit rates will move.
 
+## Shared gateway route
+
+Through the DCC gateway, use `search` → `describe` → `call` with the returned
+Photoshop instance slug. Names below identify backend tools, not gateway slugs.
+Read this skill through `ps_skill`. Read text from `output.content` when wrapped;
+forward native MCP image blocks to vision (the JSON mirror may omit pixels). Legacy Python gateway
+tool names do not apply.
+
 ## 1. Tools
 
 | tool | use |

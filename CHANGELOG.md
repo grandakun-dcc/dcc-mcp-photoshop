@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add shared DCC gateway registration, tool discovery, schemas and serialized forwarding.
+- Add read-only gateway self-test and distribution instructions; preserve the PS backend and standalone stdio route.
+
 ## 1.0.0
 
 - Replace the former Python/adobepy adapter with Photoshop-MCP-IMT v1.1.4.
